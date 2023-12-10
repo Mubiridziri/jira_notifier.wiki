@@ -1,0 +1,1 @@
+(с) Yury Potapov 2023 
