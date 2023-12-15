@@ -9,6 +9,7 @@
 TELEGRAM_TOKEN=BotToken
 DATABASE_NAME=bot.db
 JIRA_ADDRESS=https://jira.example.ru
+ADMIN_CHAT_ID=000000000
 ```
 
 You can also determine the data update time in handlers using variables: `TELEGRAM_UPDATE_INTERVAL_SEC`, `JIRA_UPDATE_INTERVAL_MIN`
