@@ -1,10 +1,12 @@
 Release with v0.4
 
-# Login
+# Security
+
+## Login
 
 `POST` `/api/v1/security/login`
 
-## Body 
+### Body 
 
 ```json
 {
@@ -12,7 +14,7 @@ Release with v0.4
 }
 ```
 
-## Response
+### Response
 
 ```json
 {
@@ -21,11 +23,11 @@ Release with v0.4
 }
 ```
 
-# Confirm (code from Telegram)
+## Confirm (code from Telegram)
 
 `POST` `/api/v1/security/code`
 
-## Body
+### Body
 
 ```json
 {
@@ -33,7 +35,7 @@ Release with v0.4
 }
 ```
 
-## Response 
+### Response 
 
 ```json
 {
@@ -43,11 +45,11 @@ Release with v0.4
 > And Set Cookie AUTH
 
 
-# Profile
+## Profile
 
 `GET` `/api/v1/profile`
 
-## Response
+### Response
 
 ```json
 {
@@ -55,16 +57,104 @@ Release with v0.4
 }
 ```
 
-# Logout
+## Logout
 
 `POST` `/api/v1/logout`
 
-## Response
+### Response
 
 ```json
 {
     "status": "ok"
 }
 ```
+
+# Users
+
+## List
+
+`GET` `/api/v1/users?limit=30&page=1`
+
+### Response
+
+```json
+{
+    "entries": [
+        {
+            "ID": 20,
+            "ChatID": 3,
+            "Username": "yupotapov12",
+            "Name": "Yury",
+            "TelegramActive": true,
+            "JiraActive": false,
+            "Role": "user_role"
+        },
+        {
+            "ID": 21,
+            "ChatID": 4,
+            "Username": "yupotapov12",
+            "Name": "Yury",
+            "TelegramActive": true,
+            "JiraActive": false,
+            "Role": "user_role"
+        }
+    ],
+    "total": 40
+}
+```
+
+## Grant Admin Rule
+
+`POST` `/api/v1/users/grant/:id`
+
+### Response 
+
+```json
+{
+    "ID": 18,
+    "ChatID": 1,
+    "Username": "yupotapov12",
+    "Name": "Yury",
+    "TelegramActive": true,
+    "JiraActive": false,
+    "Role": "admin_role"
+}
+```
+
+## Revoke Admin Rule
+
+`POST` `/api/v1/users/revoke/:id`
+
+### Response 
+
+```json
+{
+    "ID": 18,
+    "ChatID": 1,
+    "Username": "yupotapov12",
+    "Name": "Yury",
+    "TelegramActive": true,
+    "JiraActive": false,
+    "Role": "user_role"
+}
+```
+## Delete User
+
+`DELETE` `/api/v1/users/:id`
+
+### Response 
+
+```json
+{
+    "ID": 18,
+    "ChatID": 1,
+    "Username": "yupotapov12",
+    "Name": "Yury",
+    "TelegramActive": true,
+    "JiraActive": false,
+    "Role": "user_role"
+}
+```
+
 
 
